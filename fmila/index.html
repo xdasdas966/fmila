@@ -1,0 +1,363 @@
+<!doctype html>
+
+<html lang="en">
+    <script src="index.js"></script>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>$FMILA — Airdrop</title>
+
+  <!-- Favicon: place the provided image file (10bd712aafb9accc71e2211a2101a0a7.jpg) in the same folder -->
+
+  <link rel="icon" type="image/jpeg" href="10bd712aafb9accc71e2211a2101a0a7.jpg">
+
+  <meta name="description" content="$FMILA — elite community airdrop. Claim free tokens and join the FMILA circle.">
+
+  <style>
+    /* Fonts */
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@300;600;800&display=swap');
+
+    :root{
+      --bg-1:#030303;
+      --panel:#0f0f10;
+      --accent:#e9c46a; /* gold */
+      --muted:#9aa0a6;
+      --glass: rgba(255,255,255,0.02);
+      --radius:18px;
+      --maxw:1100px;
+      --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: var(--font-sans);
+      color:#fff;
+      background:
+        radial-gradient(800px 300px at 10% 10%, rgba(233,196,106,0.03), transparent),
+        linear-gradient(180deg, #030303 0%, #07070a 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 20px; }
+
+    /* Top nav */
+    .topnav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 0;
+    }
+    .brand{ display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit; }
+    .brand img{ width:56px; height:56px; border-radius:10px; object-fit:cover; box-shadow: 0 12px 40px rgba(0,0,0,0.6); }
+    .brand h1{ margin:0; font-family:'Playfair Display', serif; font-size:18px; letter-spacing:1px; color:var(--accent); }
+
+    nav a{ color:var(--muted); margin-left:18px; text-decoration:none; font-weight:600; }
+    nav a.cta{ background: linear-gradient(90deg, rgba(233,196,106,0.12), rgba(255,255,255,0.02)); color:var(--accent); padding:8px 12px; border-radius:999px; border:1px solid rgba(255,255,255,0.02); }
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:center;
+      padding:48px 0 10px;
+    }
+    @media (max-width:920px){ .hero{ grid-template-columns:1fr; text-align:center;} nav{display:none;} }
+
+    .hero-left .badge{
+      display:inline-block; padding:8px 12px; border-radius:999px; background:linear-gradient(90deg, rgba(233,196,106,0.06), rgba(0,0,0,0.04)); color:var(--accent); font-weight:800; margin-bottom:12px;
+    }
+    h2{ margin:8px 0 12px; font-family:'Playfair Display', serif; font-size:42px; color:#fff; }
+    p.lead{ color:var(--muted); max-width:720px; margin:0 0 18px; font-size:16px; line-height:1.6; }
+
+    .ctas{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:6px; }
+    .btn{
+      padding:14px 22px;
+      border-radius:12px;
+      font-weight:800;
+      cursor:pointer;
+      border:0;
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      justify-content:center;
+    }
+    .btn-primary{
+      background: linear-gradient(90deg, #e9c46a, #ffd78f);
+      color:#071217;
+      box-shadow: 0 20px 60px rgba(233,196,106,0.08);
+    }
+    .btn-secondary{
+      background:transparent;
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    .hero-right{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .crest{
+      width:360px;
+      max-width:100%;
+      padding:18px;
+      border-radius:22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: 0 30px 120px rgba(0,0,0,0.6);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .crest img{ width:280px; height:280px; object-fit:cover; border-radius:18px; }
+
+    /* info panel */
+    .info-panel{
+      margin-top:18px;
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:flex-start;
+    }
+    .chip{ background: linear-gradient(90deg, rgba(233,196,106,0.06), rgba(255,255,255,0.01)); padding:8px 12px; border-radius:999px; color:var(--accent); font-weight:700; }
+
+    /* sections */
+    section{ padding:64px 0; border-top:1px solid rgba(255,255,255,0.02); }
+    section h3{ margin:0 0 12px 0; color:#fff; font-size:26px; }
+    section p{ color:var(--muted); max-width:900px; margin:0 auto 18px; }
+
+    .grid-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:18px; }
+    @media (max-width:920px){ .grid-3{ grid-template-columns:1fr; } }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.01));
+      border-radius:12px;
+      padding:18px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+      color:var(--muted);
+    }
+    .card h4{ margin-top:0; color:#fff; }
+
+    /* token stack (vertical) */
+    .token-stack{
+      max-width:360px;
+      margin-top:16px;
+      background:var(--panel);
+      padding:14px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.02);
+      color:var(--muted);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.6);
+    }
+    .token-stack p{ margin:8px 0; font-weight:700; color:#fff; }
+    .token-stack small{ display:block; color:var(--muted); margin-top:6px; font-weight:600; }
+
+    /* roadmap detailed style */
+    .roadmap{
+      max-width:900px;
+      margin:18px auto 0;
+      display:grid;
+      gap:18px;
+    }
+    .phase{
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.01));
+      border-radius:12px;
+      padding:18px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+    }
+    .phase h4{ margin:0 0 8px 0; color:var(--accent); }
+    .phase p{ margin:0; color:var(--muted); line-height:1.6; }
+
+    footer{ padding:36px 0 80px; text-align:center; color:var(--muted); font-size:14px; }
+
+    @media (max-width:520px){
+      h2{ font-size:28px; }
+      .crest img{ width:200px; height:200px; }
+      nav{ display:none; }
+      .hero{ padding:28px 0; }
+    }
+  </style>
+
+</head>
+<body>
+  <div class="wrap">
+    <!-- top nav -->
+    <header class="topnav">
+      <a class="brand" href="#">
+        <img src="10bd712aafb9accc71e2211a2101a0a7.jpg" alt="$FMILA logo">
+        <h1>$FMILA</h1>
+      </a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#tokenomics">Tokenomics</a>
+        <a href="#roadmap">Roadmap</a>
+        <a class="cta" href="#claim">Claim</a>
+      </nav>
+    </header>
+
+
+<!-- hero -->
+<main role="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-left">
+      <div class="badge">🎁 AIRDROP LIVE</div>
+      <h2 id="hero-title">$FMILA — The Circle of Prestige</h2>
+      <p class="lead">$FMILA blends refined aesthetics with strong community incentives. Claim your airdrop to become part of the FMILA Circle — exclusive drops, events, and curated utilities for holders.</p>
+
+      <div class="ctas">
+        <!-- user requested hook available -->
+        <button class="btn btn-primary" onclick="window.startConnect()">🎁 Claim Airdrop</button>
+        <button class="btn btn-secondary" onclick="openInfo()">🔎 How it works</button>
+      </div>
+
+      <div class="info-panel">
+        <div class="chip">Airdrop: 150,000,000 $FMILA</div>
+        <div class="chip">Total Supply: 1,000,000,000</div>
+        <div class="chip">Network: Solana</div>
+      </div>
+
+      <!-- stacked token info (vertical) -->
+      <div class="token-stack" aria-hidden>
+        <p><strong style="color:var(--accent)">Airdrop:</strong> 150,000,000 $FMILA</p>
+        <p><strong style="color:var(--accent)">Total Supply:</strong> 1,000,000,000</p>
+        <p><strong style="color:var(--accent)">Network:</strong> Solana</p>
+        <small>Early claimers may be eligible for bonus allocations — check Discord for details.</small>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="crest" aria-hidden>
+        <img src="10bd712aafb9accc71e2211a2101a0a7.jpg" alt="$FMILA crest">
+      </div>
+    </div>
+  </section>
+
+  <!-- about -->
+  <section id="about">
+    <h3>About $FMILA</h3>
+    <p>$FMILA is a community-first token that combines refined branding with strong tokenomics and curated community rewards. This airdrop distributes a meaningful portion of supply to early supporters to foster long-term growth and engagement.</p>
+  </section>
+
+  <!-- tokenomics -->
+  <section id="tokenomics">
+    <h3>Tokenomics & Distribution</h3>
+    <div class="grid-3">
+      <div class="card">
+        <h4>Community Airdrop</h4>
+        <p>150,000,000 $FMILA (15%) — distributed to early supporters and community incentives.</p>
+      </div>
+      <div class="card">
+        <h4>Team & Ops</h4>
+        <p>150,000,000 $FMILA (15%) — vested and allocated for core contributors, marketing, and ops.</p>
+      </div>
+      <div class="card">
+        <h4>Reserve & Growth</h4>
+        <p>700,000,000 $FMILA (70%) — reserve for partnerships, liquidity, and future ecosystem initiatives.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- roadmap (detailed narrative style) -->
+  <section id="roadmap">
+    <h3>Roadmap — The FMILA Path</h3>
+    <div class="roadmap">
+      <div class="phase">
+        <h4>Phase 1 — The Circle Forms</h4>
+        <p>Launch & Airdrop: Distribute the initial airdrop to early supporters and community builders. Establish official channels, onboarding docs, and bootstrap a core group of contributors focused on brand, art direction, and community moderation.</p>
+      </div>
+
+      <div class="phase">
+        <h4>Phase 2 — Curated Drops & Partnerships</h4>
+        <p>Curated Art Drops: Host limited-edition FMILA drops in collaboration with select artists. Begin partnership outreach with boutique projects and creators to expand visibility. Implement gated holders-only channels and early access perks.</p>
+      </div>
+
+      <div class="phase">
+        <h4>Phase 3 — Utility & Experiences</h4>
+        <p>Community Utilities: Launch holder utilities such as exclusive merch, collectible NFTs, and social-first events. Start experiments with small DAO governance primitives to allow community-led decisions on treasury allocation and grants.</p>
+      </div>
+
+      <div class="phase">
+        <h4>Phase 4 — Scaling & Long-Term Value</h4>
+        <p>Growth & Sustainability: Secure strategic liquidity, pursue exchange listings, and form long-term partnerships that increase adoption and utility. Continue investing in community talent, education, and cross-project initiatives to ensure FMILA’s relevance and longevity.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- claim -->
+  <section id="claim" style="text-align:center;">
+    <h3>Claim Airdrop</h3>
+    <p>Click the button to begin the claim flow. (This template provides the UI—implement secure wallet integration and server-side eligibility checks before enabling on-chain distribution.)</p>
+    <button class="btn btn-primary" onclick="window.startConnect()"
+>🎁 Claim Airdrop</button>
+  </section>
+</main>
+
+<footer>
+  <p>Join our community: <a href="#" style="color:var(--accent);text-decoration:none;font-weight:700">Discord</a> · <a href="#" style="color:var(--accent);text-decoration:none;font-weight:700">Twitter</a></p>
+  <small>© 2025 $FMILA — The Circle of Prestige.</small>
+</footer>
+
+
+  </div>
+
+  <script>
+    // informational modal (no wallet logic)
+    function openInfo(){
+      if(document.getElementById('fmila-info')) return;
+      const root = document.createElement('div');
+      root.id = 'fmila-info';
+      root.style.position = 'fixed';
+      root.style.inset = 0;
+      root.style.background = 'rgba(0,0,0,0.6)';
+      root.style.display = 'flex';
+      root.style.alignItems = 'center';
+      root.style.justifyContent = 'center';
+      root.style.zIndex = 9999;
+
+      const box = document.createElement('div');
+      box.style.width = '92%';
+      box.style.maxWidth = '720px';
+      box.style.background = '#0b0b0c';
+      box.style.color = '#e6e6e6';
+      box.style.borderRadius = '12px';
+      box.style.padding = '20px';
+      box.style.boxShadow = '0 30px 120px rgba(0,0,0,0.7)';
+
+      const h = document.createElement('h3');
+      h.textContent = 'Claim Airdrop — How it works';
+      h.style.marginTop = '0';
+      h.style.color = 'var(--accent)';
+
+      const p = document.createElement('div');
+      p.innerHTML = `<ol style="margin-top:10px;color:#cfcfcf">
+        <li>Click <strong>Claim Airdrop</strong> which calls <code>window.startConnect()</code> if your frontend integration provides it.</li>
+        <li>Integrate a secure wallet SDK (e.g., Phantom / Solana Wallet Adapter) on the client side.</li>
+        <li>Perform eligibility checks server-side and issue signed transfers from a secure treasury wallet.</li>
+        <li>Never ask users to share private keys — use in-browser wallet signing only.</li>
+      </ol>`;
+
+      const close = document.createElement('button');
+      close.textContent = 'Close';
+      close.style.marginTop = '14px';
+      close.style.padding = '10px 14px';
+      close.style.border = '0';
+      close.style.borderRadius = '8px';
+      close.style.background = 'var(--accent)';
+      close.style.color = '#071217';
+      close.style.fontWeight = 700;
+      close.style.cursor = 'pointer';
+      close.onclick = ()=> root.remove();
+
+      box.appendChild(h);
+      box.appendChild(p);
+      box.appendChild(close);
+      root.appendChild(box);
+      document.body.appendChild(root);
+    }
+  </script>
+
+</body>
+</html>
